@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>🌿Please</title>
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(145deg, #d9e8d4 0%, #b6d7a8 100%);
+            min-height: 100vh;
+            padding: 20px 16px 40px;
+            position: relative;
+            color: #1e3a2f;
+            overflow-x: hidden;
+        }
+
+        /* floating leaves animation (super animation) */
+        .leaf-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .leaf {
+            position: absolute;
+            color: rgba(40, 80, 30, 0.2);
+            font-size: 2.2rem;
+            animation: floatLeaf 18s infinite ease-in-out;
+            user-select: none;
+            opacity: 0.35;
+        }
+
+        @keyframes floatLeaf {
+            0% {
+                transform: translateY(0) rotate(0deg) translateX(0);
+                opacity: 0.1;
+            }
+
+            25% {
+                transform: translateY(-30px) rotate(15deg) translateX(20px);
+                opacity: 0.35;
+            }
+
+            50% {
+                transform: translateY(-60px) rotate(-10deg) translateX(-15px);
+                opacity: 0.25;
+            }
+
+            75% {
+                transform: translateY(-30px) rotate(5deg) translateX(10px);
+                opacity: 0.4;
+            }
+
+            100% {
+                transform: translateY(0) rotate(0deg) translateX(0);
+                opacity: 0.1;
+            }
+        }
+
+        .leaf i {
+            filter: drop-shadow(0 4px 6px rgba(0, 20, 0, 0.1));
+        }
+
+        /* main container */
+        .wrapper {
+            max-width: 780px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 245, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 48px 48px 40px 40px;
+            padding: 28px 24px 38px;
+            box-shadow: 0 20px 40px rgba(30, 50, 20, 0.15), 0 6px 12px rgba(0, 0, 0, 0.05), inset 0 1px 4px rgba(255, 255, 240, 0.8);
+            border: 1px solid rgba(90, 120, 70, 0.2);
+        }
+
+        /* banner area */
+        .banner {
+            text-align: center;
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        .banner h1 {
+            font-size: 2.7rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: #1a472a;
+            text-shadow: 3px 3px 0 #e5f2da;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .banner h1 i {
+            font-size: 2.8rem;
+            color: #2d6a4f;
+            filter: drop-shadow(0 6px 6px rgba(30, 60, 20, 0.2));
+        }
+
+        .banner-greenery {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin: 8px 0 6px;
+        }
+
+        .banner-greenery span {
+            font-size: 2.2rem;
+            opacity: 0.8;
+            transform: rotate(5deg);
+            transition: transform 0.3s;
+        }
+
+        .banner-greenery span:nth-child(even) {
+            transform: rotate(-5deg);
+        }
+
+        .subhead {
+            font-size: 1.2rem;
+            background: #2d5e3c20;
+            display: inline-block;
+            padding: 8px 22px;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+            color: #1e3a2a;
+            font-weight: 600;
+            border: 1px dashed #3b6e4b;
+            margin-top: 8px;
+        }
+
+        /* task section — interactive */
+        .task-section {
+            background: #f4fbf0dd;
+            border-radius: 36px;
+            padding: 28px 22px;
+            margin: 24px 0 30px;
+            box-shadow: inset 0 2px 8px #bcd0ae, 0 12px 18px -8px rgba(20, 40, 10, 0.2);
+            border: 1px solid #9fbb8b;
+        }
+
+        .task-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #1c412b;
+            margin-bottom: 24px;
+        }
+
+        .task-card {
+            background: #ffffffc2;
+            border-radius: 28px;
+            padding: 20px 20px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 6px 10px rgba(60, 80, 30, 0.08);
+            border: 1px solid #c0d6b0;
+        }
+
+        .task-label {
+            font-weight: 600;
+            font-size: 1.3rem;
+            margin-bottom: 16px;
+            color: #1e4a2c;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .task-label i {
+            font-size: 1.6rem;
+            color: #3a7542;
+        }
+
+        /* name input */
+        .name-input-wrapper {
+            display: flex;
+            align-items: center;
+            background: white;
+            border-radius: 60px;
+            padding: 4px 6px 4px 22px;
+            border: 1px solid #6f9e7c;
+            box-shadow: 0 4px 8px #b1cfaa inset, 0 2px 4px rgba(0, 0, 0, 0.02);
+        }
+
+        .name-input-wrapper i {
+            color: #3c6e4a;
+            font-size: 1.4rem;
+        }
+
+        #nameInput {
+            width: 100%;
+            padding: 16px 12px;
+            border: none;
+            background: transparent;
+            font-size: 1.2rem;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 500;
+            color: #173e1f;
+            outline: none;
+        }
+
+        #nameInput::placeholder {
+            color: #6f8f72;
+            font-weight: 400;
+            opacity: 0.7;
+        }
+
+        /* emoji selector */
+        .emoji-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: center;
+            margin: 12px 0 6px;
+        }
+
+        .emoji-option {
+            background: #e2f0d8;
+            border: 2px solid #7da064;
+            border-radius: 60px;
+            padding: 14px 20px;
+            font-size: 2.2rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 6px 0 #3f6840;
+            transform: translateY(0);
+            line-height: 1;
+            user-select: none;
+            color: #1e3d1e;
+        }
+
+        .emoji-option.selected {
+            background: #b7d7a0;
+            border-color: #1f542a;
+            box-shadow: 0 3px 0 #1f542a;
+            transform: translateY(3px);
+            scale: 0.98;
+        }
+
+        .emoji-option:hover {
+            background: #c8e0b8;
+        }
+
+        /* season / mood picker */
+        .mood-picker {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 6px;
+        }
+
+        .mood-btn {
+            background: #d4e8ca;
+            border: 1.5px solid #5f8b5f;
+            border-radius: 50px;
+            padding: 12px 18px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1a472a;
+            flex: 1 0 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: 0.15s;
+            box-shadow: 0 4px 0 #43673e;
+        }
+
+        .mood-btn i {
+            font-size: 1.3rem;
+        }
+
+        .mood-btn.selected-mood {
+            background: #9fcc8b;
+            border-color: #1f542a;
+            box-shadow: 0 2px 0 #1f542a;
+            transform: translateY(2px);
+        }
+
+        /* final reveal area */
+        .reveal-area {
+            text-align: center;
+            margin-top: 16px;
+        }
+
+        .reveal-btn {
+            background: #2b5e3b;
+            border: none;
+            border-radius: 80px;
+            padding: 18px 32px;
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: #f6ffe6;
+            box-shadow: 0 12px 0 #143a1c, 0 6px 16px rgba(0, 30, 0, 0.2);
+            border: 1px solid #9fcc9f;
+            cursor: pointer;
+            transition: all 0.1s;
+            width: 100%;
+            max-width: 380px;
+            margin: 20px auto 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            letter-spacing: 1px;
+            transform: translateY(0);
+        }
+
+        .reveal-btn:active {
+            transform: translateY(6px);
+            box-shadow: 0 6px 0 #143a1c, 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .final-message-box {
+            background: #eef6e6f5;
+            border-radius: 40px;
+            padding: 28px 22px;
+            margin: 28px 0 12px;
+            border: 2px dashed #2d6a4f;
+            box-shadow: 0 10px 20px #b1cfaa inset, 0 4px 12px rgba(20, 40, 0, 0.1);
+            backdrop-filter: blur(8px);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .bengali-msg {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #154f1f;
+            line-height: 1.4;
+            text-shadow: 2px 2px 0 #d4ebc2;
+            word-break: break-word;
+        }
+
+        .bengali-msg small {
+            font-size: 1.3rem;
+            display: block;
+            margin-top: 12px;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        .hidden-message {
+            display: none;
+        }
+
+        .sound-control {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 8px;
+        }
+
+        .sound-btn {
+            background: #e2f0da;
+            border: 1px solid #5f8253;
+            border-radius: 50px;
+            padding: 10px 18px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1f472a;
+            box-shadow: 0 3px 0 #3f6640;
+            cursor: pointer;
+            transition: 0.1s;
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .sound-btn:active {
+            transform: translateY(3px);
+            box-shadow: none;
+        }
+
+        .footer-note {
+            margin-top: 32px;
+            text-align: center;
+            color: #1e4620;
+            font-weight: 500;
+            opacity: 0.8;
+        }
+
+        /* responsiveness */
+        @media (max-width: 500px) {
+            .wrapper {
+                padding: 18px 16px 28px;
+            }
+
+            .banner h1 {
+                font-size: 2rem;
+            }
+
+            .bengali-msg {
+                font-size: 1.8rem;
+            }
+
+            .emoji-option {
+                font-size: 1.9rem;
+                padding: 12px 16px;
+            }
+        }
+
+        /* extra animation for final message */
+        .pop-animation {
+            animation: popSoft 0.5s ease-out;
+        }
+
+        @keyframes popSoft {
+            0% {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+
+            80% {
+                transform: scale(1.02);
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .greeting-dynamic {
+            font-weight: 700;
+            color: #1b4c2a;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- floating leaves (super animation) -->
+    <div class="leaf-bg" id="leafContainer"></div>
+
+    <div class="wrapper">
+        <!-- Sound toggle (nature ambience) -->
+        <div class="sound-control">
+            <button class="sound-btn" id="soundToggleBtn">
+                <i class="fas fa-volume-up"></i>
+                <span id="soundLabel">Play forest ambience</span>
+            </button>
+        </div>
+
+        <!-- BANNER -->
+        <div class="banner">
+            <div class="banner-greenery">
+                <span>🌱</span><span>🌿</span><span>🍃</span><span>🌳</span><span>🌼</span>
+            </div>
+            <h1>
+                <i class="fas fa-leaf"></i>
+                Amrin
+                <i class="fas fa-seedling"></i>
+            </h1>
+            <div class="subhead">
+                <i class="fas fa-tree"></i> Ja ja ask korsi egulo answer deu 🙃🙃🙃🙃 <i class="fas fa-tree"></i>
+            </div>
+        </div>
+
+        <!-- INTERACTIVE TASK SECTION -->
+        <div class="task-section">
+            <div class="task-title">
+                <i class="fas fa-clipboard-list"></i>
+                <span>Kichu questions tmr jonno 🤔</span>
+            </div>
+
+            <!-- Task 1: Name -->
+            <div class="task-card">
+                <div class="task-label">
+                    <i class="fas fa-user-leaf"></i>
+                    <span>Tmk e ki name dakbo?? 🤔</span>
+                </div>
+                <div class="name-input-wrapper">
+                    <i class="fas fa-pencil"></i>
+                    <input type="text" id="nameInput" placeholder="your name (Amrin maybe or miss topper? 😊)"
+                        maxlength="20">
+                </div>
+            </div>
+
+            <!-- Task 2: Favorite emoji -->
+            <div class="task-card">
+                <div class="task-label">
+                    <i class="fas fa-smile-wink"></i>
+                    <span>emon ekta emoji chose koro ja tomk define kore🙃</span>
+                </div>
+                <div class="emoji-grid" id="emojiSelector">
+                    <div class="emoji-option" data-emoji="😈">😈</div>
+                    <div class="emoji-option" data-emoji="👻">👻</div>
+                    <div class="emoji-option" data-emoji="😖">😖</div>
+                    <div class="emoji-option" data-emoji="🐣">🐣</div>
+                    <div class="emoji-option" data-emoji="🪳">🪳</div>
+
+                </div>
+                <div style="font-size:1rem; margin-top: 8px; opacity:0.8;"><i class="fas fa-hand-pointer"></i> tap one
+                </div>
+            </div>
+
+            <!-- Task 3: spirit season / mood -->
+            <div class="task-card">
+                <div class="task-label">
+                    <i class="fas fa-cloud-sun"></i>
+                    <span>Tmr jodi emon ekta situation hoy je tmk jst ekta khabar kheye beche thakte hobe tumi ki choose
+                        korta?</span>
+                </div>
+                <div class="mood-picker" id="moodPicker">
+                    <div class="mood-btn" data-mood="spring">
+                        <i class="fas fa-seedling"></i> Biriyani
+                    </div>
+                    <div class="mood-btn" data-mood="summer">
+                        <i class="fas fa-sun"></i> Amr matha
+                    </div>
+                    <div class="mood-btn" data-mood="autumn">
+                        <i class="fas fa-leaf"></i> Fuchka
+                    </div>
+                    <div class="mood-btn" data-mood="winter">
+                        <i class="fas fa-snowflake"></i> ekta pudding jeta te tumi 200ml er jagai 500ml milk diso 🙃
+                    </div>
+                </div>
+            </div>
+            <div style="text-align:right; font-size:1rem; margin-top:6px; opacity:0.7;">
+                <i class="fas fa-check-circle" style="color:#2b6e3b;"></i> tasks are just for fun
+            </div>
+        </div>
+
+        <!-- FINAL REVEAL AREA -->
+        <div class="reveal-area">
+            <button class="reveal-btn" id="revealBtn">
+                <i class="fas fa-gift"></i> show the request <i class="fas fa-arrow-right"></i>
+            </button>
+
+            <!-- Hidden message that appears -->
+            <div id="finalMessageContainer" class="final-message-box hidden-message">
+                <div class="bengali-msg">
+                    <span id="dynamicGreeting"></span>
+                    <span style="display:block; margin-top:10px;">Ekhon to birthdate bolo 🥺🥺
+                        eto kosto kore eta make korlam 🙃🥺 plz tumi na good girl 😑😑</span>
+
+                </div>
+                <div style="margin-top:20px; font-size:1.2rem; border-top: 1px dashed #6a8e5a; padding-top:16px;">
+                    <i class="fas fa-phone-alt"></i> amk txt kore bolo 🙃
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-note">
+            <i class="fas fa-feather-alt"></i> eta nadid banaise copy korba na 😑
+        </div>
+    </div>
+
+    <!-- Audio element (hidden, controlled by js) -->
+    <audio id="natureAudio" loop preload="auto">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-forest-birds-ambience-1210.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <script>
+        (function () {
+            "use strict";
+
+            // ---------- SUPER ANIMATION: floating leaves ----------
+            const leafContainer = document.getElementById('leafContainer');
+            const leafIcons = ['fa-leaf', 'fa-seedling', 'fa-tree', 'fa-pagelines', 'fa-envira', 'fa-canadian-maple-leaf'];
+            for (let i = 0; i < 22; i++) {
+                const leafDiv = document.createElement('div');
+                leafDiv.className = 'leaf';
+                const icon = document.createElement('i');
+                icon.className = `fas ${leafIcons[Math.floor(Math.random() * leafIcons.length)]}`;
+                leafDiv.appendChild(icon);
+                // random positions
+                leafDiv.style.left = Math.random() * 100 + '%';
+                leafDiv.style.top = Math.random() * 100 + '%';
+                leafDiv.style.animationDelay = (Math.random() * 12) + 's';
+                leafDiv.style.animationDuration = (14 + Math.random() * 20) + 's';
+                leafDiv.style.fontSize = (1.5 + Math.random() * 2.5) + 'rem';
+                leafDiv.style.opacity = 0.2 + Math.random() * 0.3;
+                leafContainer.appendChild(leafDiv);
+            }
+
+            // ---------- SOUND CONTROL (nature ambience) ----------
+            const audio = document.getElementById('natureAudio');
+            const soundBtn = document.getElementById('soundToggleBtn');
+            const soundLabel = document.getElementById('soundLabel');
+            let isPlaying = false;
+
+            // we must respect autoplay policies: play on user gesture
+            soundBtn.addEventListener('click', () => {
+                if (!isPlaying) {
+                    audio.play().then(() => {
+                        isPlaying = true;
+                        soundLabel.textContent = 'Pause forest ambience';
+                        soundBtn.innerHTML = '<i class="fas fa-volume-up"></i> <span>Pause forest ambience</span>';
+                    }).catch(e => {
+                        console.warn('Audio play failed:', e);
+                        alert('🌿 tap again to enable nature sound (browser needs interaction)');
+                    });
+                } else {
+                    audio.pause();
+                    isPlaying = false;
+                    soundLabel.textContent = 'Play forest ambience';
+                    soundBtn.innerHTML = '<i class="fas fa-volume-up"></i> <span>Play forest ambience</span>';
+                }
+            });
+
+            // Set volume moderate
+            audio.volume = 0.25;
+
+            // ---------- INTERACTIVE TASKS ----------
+            // Name input
+            const nameInput = document.getElementById('nameInput');
+
+            // Emoji selection
+            const emojiOptions = document.querySelectorAll('.emoji-option');
+            let selectedEmoji = '🌿'; // default
+            emojiOptions.forEach(opt => {
+                opt.addEventListener('click', function (e) {
+                    emojiOptions.forEach(o => o.classList.remove('selected'));
+                    this.classList.add('selected');
+                    selectedEmoji = this.getAttribute('data-emoji') || '🌿';
+                });
+            });
+            // set default selected (first)
+            emojiOptions[0].classList.add('selected');
+
+            // Mood / season picker
+            const moodBtns = document.querySelectorAll('.mood-btn');
+            let selectedMood = 'spring';
+            moodBtns.forEach(btn => {
+                btn.addEventListener('click', function () {
+                    moodBtns.forEach(b => b.classList.remove('selected-mood'));
+                    this.classList.add('selected-mood');
+                    selectedMood = this.getAttribute('data-mood') || 'spring';
+                });
+            });
+            moodBtns[0].classList.add('selected-mood'); // default spring
+
+            // ---------- REVEAL BUTTON & FINAL MESSAGE ----------
+            const revealBtn = document.getElementById('revealBtn');
+            const finalMsgContainer = document.getElementById('finalMessageContainer');
+            const dynamicGreetingSpan = document.getElementById('dynamicGreeting');
+
+            // Helper to get greeting based on name and tasks
+            function buildGreeting() {
+                let userName = nameInput.value.trim();
+                if (userName === '') userName = 'Amrin';
+                else {
+                    // Capitalize first letter gently
+                    userName = userName.charAt(0).toUpperCase() + userName.slice(1);
+                }
+
+                const emoji = selectedEmoji;
+                const mood = selectedMood;
+                let moodEmoji = '';
+                if (mood === 'spring') moodEmoji = '🌱';
+                else if (mood === 'summer') moodEmoji = '☀️';
+                else if (mood === 'autumn') moodEmoji = '🍂';
+                else if (mood === 'winter') moodEmoji = '❄️';
+
+                return `${userName} ${emoji} ${moodEmoji}`;
+            }
+
+            revealBtn.addEventListener('click', function () {
+                // Update greeting
+                const greetingText = buildGreeting();
+                dynamicGreetingSpan.textContent = `✨ ${greetingText} ✨`;
+
+                // Show the hidden message with pop animation
+                finalMsgContainer.classList.remove('hidden-message');
+                finalMsgContainer.classList.add('pop-animation');
+
+                // Scroll into view nicely
+                finalMsgContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+                // small extra: play a gentle "pop" using audio? just vibe.
+
+                // remove animation class after a bit so it can replay if clicked again
+                setTimeout(() => finalMsgContainer.classList.remove('pop-animation'), 600);
+
+                // (optional) extra animation: change button text temporarily
+                revealBtn.innerHTML = '<i class="fas fa-check"></i> request shown <i class="fas fa-heart" style="opacity:0.7;"></i>';
+                setTimeout(() => {
+                    revealBtn.innerHTML = '<i class="fas fa-gift"></i> show the request <i class="fas fa-arrow-right"></i>';
+                }, 2000);
+            });
+
+            // Prefill name suggestion? leave blank, but we can hint.
+            // Also when name changes, nothing else needed.
+
+            // Ensure message hidden initially
+            finalMsgContainer.classList.add('hidden-message');
+
+            // Additional micro-interaction: if someone clicks leaf emoji, it's fine.
+
+            // Add super subtle "task done" hint: if all tasks touched, but not necessary
+
+            // if nameInput is empty we still use "Amrin" in greeting.
+
+            // For fun: update greeting on name input blur? but we only use on reveal.
+            // To be extra friendly: while typing, we can update a small hint, but not needed.
+
+            // Add one more animation: when revealing, also do a leaf burst? we keep css.
+
+            // For better mobile: prevent zoom on double tap? not necessary.
+
+            // extra: If audio isn't loaded, we can preload.
+
+            //  small: On first interaction anywhere, we can attempt to play audio? but better use button.
+            // Bonus: if they click reveal we could play a little success chirp? but keep nature.
+
+            console.log('🌿 Greenery request site for Amrin — ready.');
+
+            // Also, make sure that the final message never shows an input for date — it doesn't.
+            // Sound is super animation, leaves are super animation.
+
+            // Prettify: dynamic greeting update even before reveal? could show mini preview? Not needed.
+            // But we can make the name input feel lively.
+            nameInput.addEventListener('input', function () {
+                // nothing required, just UI.
+            });
+
+            // Initialize hidden message
+            // Edge: if someone clicks reveal multiple times, we update greeting.
+
+            // Additional polish: If no emoji selected manually, it's fine.
+
+            // Make sure leaf container stays behind.
+            // Done.
+        })();
+    </script>
+
+    <!-- tiny extra style for disabled selection? -->
+</body>
+
+</html>
